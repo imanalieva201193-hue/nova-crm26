@@ -1154,6 +1154,78 @@ export type Database = {
         }
         Relationships: []
       }
+      threecx_calls: {
+        Row: {
+          agent: string | null
+          call_key: string
+          call_time: string | null
+          direction: string | null
+          duration_sec: number | null
+          from_number: string | null
+          phone_key: string | null
+          status: string | null
+          synced_at: string
+          talk_sec: number | null
+          to_number: string | null
+        }
+        Insert: {
+          agent?: string | null
+          call_key: string
+          call_time?: string | null
+          direction?: string | null
+          duration_sec?: number | null
+          from_number?: string | null
+          phone_key?: string | null
+          status?: string | null
+          synced_at?: string
+          talk_sec?: number | null
+          to_number?: string | null
+        }
+        Update: {
+          agent?: string | null
+          call_key?: string
+          call_time?: string | null
+          direction?: string | null
+          duration_sec?: number | null
+          from_number?: string | null
+          phone_key?: string | null
+          status?: string | null
+          synced_at?: string
+          talk_sec?: number | null
+          to_number?: string | null
+        }
+        Relationships: []
+      }
+      threecx_settings: {
+        Row: {
+          id: number
+          last_error: string | null
+          last_status: string | null
+          last_sync_at: string | null
+          rows_total: number
+          sheet_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          last_error?: string | null
+          last_status?: string | null
+          last_sync_at?: string | null
+          rows_total?: number
+          sheet_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          last_error?: string | null
+          last_status?: string | null
+          last_sync_at?: string | null
+          rows_total?: number
+          sheet_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       touches: {
         Row: {
           author_email: string | null

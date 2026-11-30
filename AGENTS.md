@@ -46,3 +46,4 @@ use the editor.
 - The Chat2Desk client history page reads existing verified request metadata and messenger identities through staff RLS without creating CRM encounters. Why: client inspection must not alter patient counts or fetch message content.
 - Altegio report reads metadata through staff RLS and shares pure funnel rules; integration actions verify the commercial director on the server. Why: reports reconcile with imported records without exposing credentials or raw payloads.
 - Altegio location settings persist multiple branch_codes while branch_code remains the explicit primary used for ingestion; changing additional choices must not duplicate or reroute encounters. Why: presentation changes must preserve existing record ownership and report counts.
+- 3CX calls come from a Google Sheet CSV export (link-shared), parsed by pure rules in src/lib/threecx.ts and synced hourly by /api/public/jobs/threecx-sync. Why: no 3CX API access; users only paste a link.

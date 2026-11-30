@@ -31,6 +31,7 @@ import { Route as AuthenticatedWorkAreaRouteImport } from './routes/_authenticat
 import { Route as ApiPublicAltegioWebhookRouteImport } from './routes/api/public/altegio-webhook'
 import { Route as ApiPublicChat2deskWebhookRouteImport } from './routes/api/public/chat2desk-webhook'
 import { Route as ApiPublicJobsAltegioReconcileRouteImport } from './routes/api/public/jobs/altegio-reconcile'
+import { Route as ApiPublicJobsThreecxSyncRouteImport } from './routes/api/public/jobs/threecx-sync'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,6 +144,12 @@ const ApiPublicJobsAltegioReconcileRoute =
     path: '/api/public/jobs/altegio-reconcile',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicJobsThreecxSyncRoute =
+  ApiPublicJobsThreecxSyncRouteImport.update({
+    id: '/api/public/jobs/threecx-sync',
+    path: '/api/public/jobs/threecx-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/api/public/altegio-webhook': typeof ApiPublicAltegioWebhookRoute
   '/api/public/chat2desk-webhook': typeof ApiPublicChat2deskWebhookRoute
   '/api/public/jobs/altegio-reconcile': typeof ApiPublicJobsAltegioReconcileRoute
+  '/api/public/jobs/threecx-sync': typeof ApiPublicJobsThreecxSyncRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -189,6 +197,7 @@ export interface FileRoutesByTo {
   '/api/public/altegio-webhook': typeof ApiPublicAltegioWebhookRoute
   '/api/public/chat2desk-webhook': typeof ApiPublicChat2deskWebhookRoute
   '/api/public/jobs/altegio-reconcile': typeof ApiPublicJobsAltegioReconcileRoute
+  '/api/public/jobs/threecx-sync': typeof ApiPublicJobsThreecxSyncRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -214,6 +223,7 @@ export interface FileRoutesById {
   '/api/public/altegio-webhook': typeof ApiPublicAltegioWebhookRoute
   '/api/public/chat2desk-webhook': typeof ApiPublicChat2deskWebhookRoute
   '/api/public/jobs/altegio-reconcile': typeof ApiPublicJobsAltegioReconcileRoute
+  '/api/public/jobs/threecx-sync': typeof ApiPublicJobsThreecxSyncRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/api/public/altegio-webhook'
     | '/api/public/chat2desk-webhook'
     | '/api/public/jobs/altegio-reconcile'
+    | '/api/public/jobs/threecx-sync'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/api/public/altegio-webhook'
     | '/api/public/chat2desk-webhook'
     | '/api/public/jobs/altegio-reconcile'
+    | '/api/public/jobs/threecx-sync'
   id:
     | '__root__'
     | '/'
@@ -286,6 +298,7 @@ export interface FileRouteTypes {
     | '/api/public/altegio-webhook'
     | '/api/public/chat2desk-webhook'
     | '/api/public/jobs/altegio-reconcile'
+    | '/api/public/jobs/threecx-sync'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -295,6 +308,7 @@ export interface RootRouteChildren {
   ApiPublicAltegioWebhookRoute: typeof ApiPublicAltegioWebhookRoute
   ApiPublicChat2deskWebhookRoute: typeof ApiPublicChat2deskWebhookRoute
   ApiPublicJobsAltegioReconcileRoute: typeof ApiPublicJobsAltegioReconcileRoute
+  ApiPublicJobsThreecxSyncRoute: typeof ApiPublicJobsThreecxSyncRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -453,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsAltegioReconcileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/threecx-sync': {
+      id: '/api/public/jobs/threecx-sync'
+      path: '/api/public/jobs/threecx-sync'
+      fullPath: '/api/public/jobs/threecx-sync'
+      preLoaderRoute: typeof ApiPublicJobsThreecxSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -504,6 +525,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAltegioWebhookRoute: ApiPublicAltegioWebhookRoute,
   ApiPublicChat2deskWebhookRoute: ApiPublicChat2deskWebhookRoute,
   ApiPublicJobsAltegioReconcileRoute: ApiPublicJobsAltegioReconcileRoute,
+  ApiPublicJobsThreecxSyncRoute: ApiPublicJobsThreecxSyncRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
