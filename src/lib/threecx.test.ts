@@ -13,6 +13,10 @@ describe("3CX sheet", () => {
     expect(calls[0]).toMatchObject({ phone_key: "555123456", talk_sec: 70, call_time: "2026-11-30T04:05:00.000Z" });
     expect(calls[1]?.phone_key).toBe("700111222");
   });
+  it("reads the clinic 3CX sheet with separate date and time", () => {
+    const calls = rowsToCalls(parseCsv("Дата,Время,Направление,Номер клиента,Имя клиента,Сотрудник,Доб.\n30.11.2026,8:50,Входящий,0998 181 875,,Тынаев Искендер,209\n"));
+    expect(calls[0]).toMatchObject({ call_time: "2026-11-30T02:50:00.000Z", phone_key: "998181875", agent: "Тынаев Искендер" });
+  });
   it("counts missed calls", () => {
     expect(isMissed({ status: "Unanswered", talk_sec: null })).toBe(true);
     expect(isMissed({ status: "Answered", talk_sec: 0 })).toBe(false);

@@ -23,12 +23,15 @@ export function parseCsv(text: string): string[][] {
 }
 
 const FIELDS: Record<string, RegExp> = {
+  date: /^(дата|date)$/i,
   time: /call ?time|start|время|дата|date|когда/i,
+  client: /номер клиента|client|клиент|caller/i,
   from: /^from|caller|от кого|звонящ|^от\b|источник/i,
   to: /^to\b|destination|кому|назнач|куда/i,
   direction: /direction|направлен|тип|type/i,
   status: /status|статус|result|результат|состояни/i,
-  agent: /agent|оператор|сотрудник|extension|добавоч|менеджер/i,
+  agent: /agent|оператор|сотрудник|менеджер/i,
+  ext: /extension|добавоч|^доб/i,
   talk: /talk|разговор|talking/i,
   duration: /duration|длительн|продолж|ringing/i,
 };
@@ -67,13 +70,15 @@ export function rowsToCalls(rows: string[][]): ThreecxCall[] {
   const get = (r: string[], k: string) => (map[k] === undefined ? undefined : r[map[k]]?.trim() || undefined);
   const seen = new Set<string>(); const out: ThreecxCall[] = [];
   for (const r of rows.slice(1)) {
-    const time = toIso(get(r, "time")); const from = get(r, "from") ?? null; const to = get(r, "to") ?? null;
-    if (!time && !from && !to) continue;
-    const key = [time ?? get(r, "time") ?? "", from ?? "", to ?? ""].join("|");
+    const rawTime = [get(r, "date"), get(r, "time")].filter(Boolean).join(" ");
+    const time = toIso(rawTime); const from = get(r, "from") ?? null; const to = get(r, "to") ?? null;
+    if (!time && !from && !to && !get(r, "client")) continue;
+    const client = get(r, "client") ?? null;
+    const key = [time ?? rawTime, client ?? from ?? "", to ?? "", get(r, "agent") ?? ""].join("|");
     if (seen.has(key)) continue; seen.add(key);
     const direction = get(r, "direction") ?? null;
     const outgoing = /out|исход/i.test(direction ?? "");
-    out.push({ call_key: key, call_time: time, direction, from_number: from, to_number: to, phone_key: phoneKey(outgoing ? to : from), agent: get(r, "agent") ?? null, status: get(r, "status") ?? null, duration_sec: toSeconds(get(r, "duration")), talk_sec: toSeconds(get(r, "talk")) });
+    out.push({ call_key: key, call_time: time, direction, from_number: from ?? client, to_number: to, phone_key: phoneKey(client ?? (outgoing ? to : from)), agent: get(r, "agent") ?? get(r, "ext") ?? null, status: get(r, "status") ?? null, duration_sec: toSeconds(get(r, "duration")), talk_sec: toSeconds(get(r, "talk")) });
   }
   return out;
 }
