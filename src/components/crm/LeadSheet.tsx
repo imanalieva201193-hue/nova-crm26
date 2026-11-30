@@ -39,6 +39,7 @@ import {
   totalsText,
   type FunnelCode,
   attributionStamp,
+  employeeBranches,
 } from "@/lib/crm";
 import { partnersQ, servicesQ, useDoctors, useLookups, type Lead } from "./data";
 import { useCrm, type NewLeadPreset } from "./context";
@@ -95,6 +96,7 @@ export function LeadSheet({
 }) {
   const open = !!leadId || !!preset;
   const { me, branch } = useCrm();
+  const allowedBranches = employeeBranches(me);
   const qc = useQueryClient();
   const doctors = useDoctors();
   const sources = useLookups("source");
@@ -178,7 +180,8 @@ export function LeadSheet({
       setOrig(leadQ.data as Form);
       setPhoneRaw(leadQ.data.phone);
     } else if (preset && !leadId) {
-      const b = preset.branch_code ?? (branch !== "all" ? branch : (me.branch_codes[0] ?? "abd2"));
+      const preferred = preset.branch_code ?? branch;
+      const b = allowedBranches.find(b => b.code === preferred)?.code ?? allowedBranches[0]?.code ?? "";
       const funnel = preset.funnel ?? BRANCH_FUNNELS[b]?.[0] ?? "nova_general";
       setF({
         branch_code: b,
@@ -272,6 +275,10 @@ export function LeadSheet({
   async function save(extra: Partial<Form> = {}) {
     if (!f) return;
     const next = { ...f, ...extra };
+    if (!allowedBranches.some(b => b.code === next.branch_code)) {
+      toast.error("Нет доступа к этому филиалу. Попросите РОП назначить филиал в разделе «Сотрудники и доступы».");
+      return;
+    }
     const phone = normalizePhone(phoneRaw);
     if (!phone) {
       toast.error("Телефон: введите номер в формате 0555 123 456");
@@ -369,7 +376,9 @@ export function LeadSheet({
     const { error } = await supabase
       .from("leads")
       .update(changes as never)
-      .eq("id", leadId);
+      .eq("id", leadId)
+      .select("id")
+      .single();
     if (error) {
       toast.error("Не сохранилось: " + error.message);
       return;
@@ -697,7 +706,7 @@ export function LeadSheet({
                     })
                   }
                 >
-                  {BRANCHES.map((b) => (
+                  {allowedBranches.map((b) => (
                     <option key={b.code} value={b.code}>
                       {b.name}
                     </option>

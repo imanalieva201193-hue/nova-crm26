@@ -120,6 +120,12 @@ export const ALL_BRANCH_ROLES = [
   "reanimator",
 ];
 
+/** UI mirrors can_see_branch; database policies remain the authority. */
+export function employeeBranches(employee: { role: string; branch_codes: string[]; active: boolean }) {
+  return BRANCHES.filter((b) => employee.active &&
+    (ALL_BRANCH_ROLES.includes(employee.role) || employee.branch_codes.includes(b.code)));
+}
+
 /** +996XXXXXXXXX from 0555…, 555…, 996555…, with spaces/dashes. Returns null if impossible. */
 export function normalizePhone(input: string): string | null {
   const d = (input || "").replace(/\D/g, "");

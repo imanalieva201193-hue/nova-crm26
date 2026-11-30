@@ -9,6 +9,7 @@ import {
   FINAL,
   agentRegion,
   inAgentRegion,
+  employeeBranches,
 } from "./crm";
 
 const base = {
@@ -22,6 +23,18 @@ const base = {
 };
 
 describe("Nova CRM rules", () => {
+  it("sales staff can create and edit only in their assigned branch", () => {
+    expect(employeeBranches({ role: "sales_manager", branch_codes: ["abd3"], active: true }).map(b => b.code)).toEqual(["abd3"]);
+  });
+  it("branch-limited staff without assigned branches have no writable branch", () => {
+    expect(employeeBranches({ role: "branch_admin", branch_codes: [], active: true })).toEqual([]);
+  });
+  it("operators retain cross-branch access from the database policy", () => {
+    expect(employeeBranches({ role: "operator", branch_codes: [], active: true }).map(b => b.code)).toEqual(["asanbay", "moskovskaya", "abd2", "abd3"]);
+  });
+  it("inactive employees have no writable branches", () => {
+    expect(employeeBranches({ role: "rop", branch_codes: ["abd3"], active: false })).toEqual([]);
+  });
   it("separates Almaty, Bishkek and regional agents using partner geography", () => {
     const partners = [
       { id: "a", region: "Алматы" },

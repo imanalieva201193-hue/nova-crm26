@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useCrm } from "@/components/crm/context";
 import { employeesQ } from "@/components/crm/data";
-import { BRANCHES, ROLES, parseCSV } from "@/lib/crm";
+import { BRANCHES, ROLES, parseCSV, employeeBranches } from "@/lib/crm";
 import type { Database } from "@/integrations/supabase/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,10 @@ function Employees() {
   async function add() {
     if (!n.email.includes("@")) {
       toast.error("Введите email");
+      return;
+    }
+    if (!employeeBranches({ ...n, active: true }).length) {
+      toast.error("Выберите хотя бы один филиал для сотрудника");
       return;
     }
     const { error } = await supabase
@@ -132,6 +136,7 @@ function Employees() {
             <div className="w-64">
               <div className="font-medium">{e.full_name || "—"}</div>
               <div className="text-xs text-muted-foreground">{e.email}</div>
+              {e.active && !employeeBranches(e).length && <div className="text-xs text-destructive">Не назначен филиал — заявки недоступны</div>}
             </div>
             <select
               className={sel}
