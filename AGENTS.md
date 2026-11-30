@@ -47,3 +47,4 @@ use the editor.
 - Altegio report reads metadata through staff RLS and shares pure funnel rules; integration actions verify the commercial director on the server. Why: reports reconcile with imported records without exposing credentials or raw payloads.
 - Altegio location settings persist multiple branch_codes while branch_code remains the explicit primary used for ingestion; changing additional choices must not duplicate or reroute encounters. Why: presentation changes must preserve existing record ownership and report counts.
 - 3CX calls come from a Google Sheet CSV export (link-shared), parsed by pure rules in src/lib/threecx.ts and synced hourly by /api/public/jobs/threecx-sync. Why: no 3CX API access; users only paste a link.
+- Builds target Safari 13+ (JS target, cssTarget, flattened @layer via postcss plugin in vite.config.ts) with core-js polyfills in src/legacy-polyfills.ts. Why: clinic staff use never-updated 2014 MacBooks.

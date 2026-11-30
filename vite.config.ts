@@ -8,11 +8,33 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import postcss from "postcss";
+import cascadeLayers from "@csstools/postcss-cascade-layers";
+import type { Plugin } from "vite";
+
+// Old Safari (13–15.3) ignores CSS inside @layer, so flatten layers in the final CSS.
+const legacyCss: Plugin = {
+  name: "legacy-css-layers",
+  apply: "build",
+  enforce: "post",
+  async generateBundle(_, bundle) {
+    for (const file of Object.values(bundle)) {
+      if (file.type === "asset" && file.fileName.endsWith(".css")) {
+        const src = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
+        file.source = (await postcss([cascadeLayers()]).process(src, { from: undefined })).css;
+      }
+    }
+  },
+};
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    plugins: [legacyCss],
+    // Support 2014 MacBooks that were never updated (Safari 13+).
+    build: { target: ["safari13", "chrome80", "firefox78", "edge88"], cssTarget: ["safari13", "chrome80"] },
   },
 });
