@@ -11,7 +11,7 @@ describe("3CX sheet", () => {
     const calls = rowsToCalls(rows);
     expect(calls).toHaveLength(2);
     expect(calls[0]).toMatchObject({ phone_key: "555123456", talk_sec: 70, call_time: "2026-11-30T04:05:00.000Z" });
-    expect(calls[1].phone_key).toBe("700111222");
+    expect(calls[1]?.phone_key).toBe("700111222");
   });
   it("counts missed calls", () => {
     expect(isMissed({ status: "Unanswered", talk_sec: null })).toBe(true);
