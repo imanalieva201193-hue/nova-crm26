@@ -122,18 +122,21 @@ export type Database = {
       altegio_locations: {
         Row: {
           branch_code: string | null
+          branch_codes: string[]
           location_id: number
           title: string | null
           updated_at: string
         }
         Insert: {
           branch_code?: string | null
+          branch_codes?: string[]
           location_id: number
           title?: string | null
           updated_at?: string
         }
         Update: {
           branch_code?: string | null
+          branch_codes?: string[]
           location_id?: number
           title?: string | null
           updated_at?: string
